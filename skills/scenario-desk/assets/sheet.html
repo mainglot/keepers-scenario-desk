@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigator sheet</title>
+<meta name="claude:search" content="A fillable investigator sheet for a percentile horror roleplaying game, modern era, in English and Ukrainian. It works out halves, fifths, hit points, movement, build and damage bonus, keeps edits in the browser and can be printed. Also called a character sheet.">
+<!--
+  HOW TO FILL IT IN: replace the JSON in <script id="hero"> below. All keys are optional. Write "<" inside the JSON as \u003c.
+  {
+    "lang": "en",                        "en" or "uk"
+    "name": "", "occupation": "", "age": 34, "pronouns": "", "residence": "", "birthplace": "",
+    "STR": 50, "CON": 50, "SIZ": 50, "DEX": 50, "APP": 50, "INT": 50, "POW": 50, "EDU": 50,
+    "luck": 50, "sanity": 50,            sanity: leave out to start at POW
+    "occupationPoints": 200,             personal points (INT x 2) are added by the page
+    "cap": 70,                           optional: marks raised skills above it
+    "skills": {"spot": 55, "listen": 45},  only raised skills; ids are in SKILLS in the code
+    "special": [{"group": "science", "name": "Chemistry", "value": 40}],
+                                         groups: art, fighting, firearms, language, pilot, science, survival, other
+    "ownLanguage": "English",
+    "weapons": [{"name": "Knife", "value": 25, "damage": "1D4+DB", "attacks": "1", "range": "-", "ammo": "-", "malfunction": "-"}],
+    "story": {"look": "", "traits": "", "beliefs": "", "people": "", "places": "", "things": "", "scars": "", "fears": "", "tomes": "", "strange": "", "gear": "", "money": "", "notes": ""},
+    "portrait": ""                       a data: address of an image, or empty
+  }
+-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe5e2,#10191a);--paper:light-dark(#fff,#1a2526);--ink:light-dark(#14211f,#e6ece8);--mut:light-dark(#4d5f5b,#a3b3ae);--line:light-dark(#a9b8b3,#42524f);--deep:light-dark(#0f4a4a,#7cc4bd);--field:light-dark(#eef3f1,#223031);--warn:light-dark(#a62b14,#ff9c82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;max-width:1040px;margin:0 auto;padding:12px 16px}
+button,.pick{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--deep);background:var(--paper);color:var(--deep);border-radius:4px;cursor:pointer;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--deep);outline-offset:1px}
+main{max-width:1040px;margin:0 auto 32px;background:var(--paper);padding:24px}
+h2{font-size:17px;margin:20px 0 8px;padding-bottom:3px;border-bottom:2px solid var(--deep);color:var(--deep)}
+input,textarea{font:inherit;width:100%;color:inherit;background:var(--field);border:0;border-bottom:1px solid var(--line);padding:4px 6px;border-radius:0}
+textarea{resize:vertical;min-height:62px;display:block}
+label{display:block;font-size:13px;color:var(--mut)}label input,label textarea{font-size:15px;color:var(--ink)}
+.top{display:grid;grid-template-columns:1fr 150px;gap:20px}
+.who{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px 14px;align-content:start}.who label:first-child input{font-size:22px;font-weight:600}
+.face{width:150px;height:176px;border:1px solid var(--line);background:var(--field);object-fit:cover;filter:grayscale(1);display:block}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px}
+.c,.w{display:grid;align-items:center;gap:3px}.c{grid-template-columns:44px 1.4fr 1fr 1fr}.c b{color:var(--deep)}
+.c input{font-size:20px;font-weight:600;text-align:center;padding:3px}
+output{text-align:center;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);padding:4px 2px;min-height:28px;display:block}
+.der{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 12px;margin-top:12px}.der output,.der input{font-size:17px;font-weight:600;text-align:center;color:var(--ink)}
+.st{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}.st label,.sk label{display:flex;gap:6px;align-items:center}
+input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--deep);margin:0}
+.sk{columns:3;column-gap:22px}
+.s{display:grid;grid-template-columns:18px 1fr 46px 28px 28px;gap:5px;align-items:center;break-inside:avoid;padding:1px 0}
+.s input:not([type=checkbox]){padding:2px 4px;text-align:center}.s .nm input{text-align:start!important;font-size:14px}
+.s output{padding:2px 0;min-height:0;font-size:14px}.s.up span{font-weight:700}.s.hi input{color:var(--warn);font-weight:700}
+.s i{color:var(--mut);font-size:12px;font-style:normal}::placeholder{color:var(--mut);opacity:1}
+.w{grid-template-columns:2.4fr 60px 34px 34px 1.4fr 1fr 1fr 1fr 1fr;padding:2px 0}.w span{font-size:12px;color:var(--mut)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.bud{color:var(--mut);margin:0 0 8px}.over{color:var(--warn);font-weight:600}
+footer{font-size:12px;color:var(--mut);margin-top:20px;border-top:1px solid var(--line);padding-top:8px}
+dialog{border:1px solid var(--deep);background:var(--paper);color:var(--ink);width:min(640px,94vw)}dialog textarea{min-height:260px;font-family:monospace;font-size:13px}dialog p{margin:0 0 8px}.row{display:flex;gap:8px;margin-top:10px}
+@media(max-width:760px){main{padding:16px}.top{grid-template-columns:1fr}.who{grid-template-columns:1fr 1fr}.chars{grid-template-columns:1fr 1fr}.der{grid-template-columns:repeat(3,1fr)}.sk{columns:1}.s{padding:5px 0}.story{grid-template-columns:1fr}input,textarea,label input,label textarea{font-size:16px}.arms{overflow-x:auto}.w{min-width:640px}}
+@media print{@page{size:A4;margin:9mm}:root,:root[data-theme]{color-scheme:light}body{background:#fff;font-size:11px}.bar,dialog{display:none!important}main{padding:0;margin:0;max-width:none}input,textarea{background:none}label,label input,label textarea{font-size:11px}.who label:first-child input{font-size:16px}h2{margin:9px 0 4px;font-size:13px}.top{grid-template-columns:1fr 105px}.face{width:105px;height:122px}.who{grid-template-columns:2fr 2fr 1fr}.chars{grid-template-columns:repeat(4,1fr);gap:4px 12px}.der{grid-template-columns:repeat(7,1fr);margin-top:6px}.c input{font-size:15px}.der input,.der output{font-size:13px}.sk{columns:3}.s{padding:0;grid-template-columns:12px 1fr 34px 22px 22px}.s input:not([type=checkbox]),.s output,.s .nm input{font-size:11px;padding:1px}input[type=checkbox]{width:11px;height:11px}output{min-height:18px;padding:2px}.w{min-width:0;padding:0}.back{break-before:page}.story{grid-template-columns:1fr 1fr}footer{font-size:9px}}
+</style></head><body>
+<div class="bar"><button id="lang" type="button"></button><button id="print" type="button"></button><button id="data" type="button"></button><label class="pick"><span id="pl"></span><input id="file" type="file" accept="image/*" hidden></label></div>
+<main id="app"></main>
+<dialog id="dlg"><p id="dt"></p><textarea id="dj" spellcheck="false"></textarea><p id="de" class="over"></p><div class="row"><button id="dl" type="button"></button><button id="dc" type="button"></button><button id="dx" type="button"></button></div></dialog>
+<script id="hero" type="application/json">{"lang":"en"}</script>
+<script>
+{
+// id: [base value, English, Ukrainian]
+const SKILLS={accounting:[5,'Accounting','Бухгалтерія'],anthropology:[1,'Anthropology','Антропологія'],appraise:[5,'Appraise','Оцінка майна'],archaeology:[1,'Archaeology','Археологія'],charm:[15,'Charm','Шарм'],climb:[20,'Climb','Лазіння'],computer:[5,'Computer Use','Користування компʼютером'],credit:[0,'Credit Rating','Достаток'],mythos:[0,'Cthulhu Mythos','Міти Ктулху'],disguise:[5,'Disguise','Маскування'],dodge:['DEX2','Dodge','Ухиляння'],drive:[20,'Drive Auto','Водіння'],elecrepair:[10,'Electrical Repair','Ремонт (електрика)'],electronics:[1,'Electronics','Електроніка'],fasttalk:[5,'Fast Talk','Обман'],brawl:[25,'Fighting (Brawl)','Бій (рукопашний)'],handgun:[20,'Firearms (Handgun)','Стрільба (пістолет)'],rifle:[25,'Firearms (Rifle/Shotgun)','Стрільба (гвинтівка / дробовик)'],firstaid:[30,'First Aid','Перша допомога'],history:[5,'History','Історія'],intimidate:[15,'Intimidate','Залякування'],jump:[20,'Jump','Стрибок'],ownlang:['EDU','Language (Own)','Мова (рідна)'],law:[5,'Law','Правознавство'],library:[20,'Library Use','Користування бібліотекою'],listen:[20,'Listen','Слух'],locksmith:[1,'Locksmith','Слюсарство'],mechrepair:[10,'Mechanical Repair','Ремонт (механіка)'],medicine:[1,'Medicine','Медицина'],natural:[10,'Natural World','Природознавство'],navigate:[10,'Navigate','Орієнтування на місцевості'],occult:[5,'Occult','Окультизм'],heavy:[1,'Operate Heavy Machinery','Керування важкою технікою'],persuade:[10,'Persuade','Переконливість'],psychoanalysis:[1,'Psychoanalysis','Психоаналіз'],psychology:[10,'Psychology','Психологія'],sleight:[10,'Sleight of Hand','Вправність рук'],spot:[25,'Spot Hidden','Пошук прихованого'],stealth:[20,'Stealth','Непомітність'],swim:[20,'Swim','Плавання'],throw:[20,'Throw','Кидання'],track:[10,'Track','Вистежування']};
+const GROUPS={art:[5,'Art/Craft','Мистецтво / ремесло'],science:[1,'Science','Наука'],language:[1,'Language','Мова'],fighting:[0,'Fighting','Бій'],firearms:[0,'Firearms','Стрільба'],pilot:[1,'Pilot','Пілотування'],survival:[10,'Survival','Виживання'],other:[0,'Other','Інше']};
+const BLANKS=['art','art','science','science','science','language','language','fighting','firearms','pilot','survival','other'];
+const CH={STR:'СИЛ',CON:'СТА',SIZ:'РОЗ',DEX:'СПР',APP:'ПРИ',INT:'ІНТ',POW:'ВОЛ',EDU:'ОСВ'};
+const STORY={look:['Appearance','Опис зовнішності'],traits:['Traits','Риси'],beliefs:['Beliefs','Переконання і вірування'],people:['Important people','Важливі люди'],places:['Important places','Важливі місця'],things:['Treasured things','Цінні речі'],scars:['Injuries and scars','Травми та шрами'],fears:['Phobias and manias','Фобії та манії'],tomes:['Tomes and spells','Фоліанти та заклинання'],strange:['Strange encounters','Дивні події та зустрічі'],gear:['Gear and possessions','Спорядження і майно'],money:['Money','Гроші']};
+const T={sheet:['Investigator, modern era','Дослідник, сучасність'],name:['Name','Імʼя'],occupation:['Occupation','Рід занять'],age:['Age','Вік'],residence:['Lives in','Місце проживання'],birthplace:['Born in','Місце народження'],pronouns:['Pronouns','Займенники'],chars:['Characteristics','Характеристики'],hp:['Hit points','Очки здоровʼя'],mp:['Magic points','Очки магії'],luck:['Luck','Талан'],san:['Starting Sanity','Початковий Глузд'],maxsan:['Max Sanity','Макс. Глузд'],mov:['Move','Переміщення'],build:['Build','Будова'],db:['Damage bonus','Бонусні пошкодж.'],hpnow:['HP now','ОЗ зараз'],mpnow:['MP now','ОМ зараз'],sannow:['Sanity now','Глузд зараз'],lucknow:['Luck now','Талан зараз'],insane:['A fifth of Sanity','Пʼята Глузду'],skills:['Skills','Уміння'],arms:['Weapons','Зброя'],story:['Backstory','Передісторія'],notes:['Notes','Нотатки'],
+tempins:['Temporary insanity','Тимчасове божевілля'],indef:['Indefinite insanity','Повне божевілля'],major:['Major wound','Глибока рана'],uncon:['Unconscious','Непритомність'],dying:['Dying','При смерті'],
+print:['Print','Друк'],data:['Save / load data','Зберегти / завантажити дані'],photo:['Add portrait','Додати портрет'],dt:['This is the whole sheet as text. Copy it to keep a backup, or paste a saved one and load it.','Це весь аркуш у вигляді тексту. Скопіюй його як запасну копію або встав збережений і завантаж.'],copy:['Copy','Копіювати'],load:['Load','Завантажити'],close:['Close','Закрити'],bad:['This text cannot be read as a saved sheet.','Цей текст не схожий на збережений аркуш.'],copied:['Copied','Скопійовано'],noprint:['Printing is blocked here. Open the file in a browser and use its Print command.','Тут друк заблоковано. Відкрий файл у браузері й обери «Друк» у його меню.'],
+spent:['Points above base','Очок понад базу'],of:['of','з'],occ:['occupation','заняття'],pers:['personal','особистих'],over:['over budget','перевищено'],weapon:[['Weapon','Skill','½','⅕','Damage','Attacks','Range','Ammo','Malf.'],['Зброя','Уміння','½','⅕','Пошкодж.','Атаки','Дальність','Набої','Несправн.']]};
+const $=i=>document.getElementById(i),src=JSON.parse($('hero').textContent);
+let key='sheet:'+[...JSON.stringify(src)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7),H=src;
+try{const s=localStorage.getItem(key);if(s)H=JSON.parse(s)}catch(e){}
+const L=()=>H.lang==='uk'?1:0,t=k=>T[k][L()],num=v=>v===''||v==null||isNaN(v)?null:Math.trunc(Number(v)),die=()=>L()?'К':'D';
+function fix(){for(const k of['skills','story','now','used','state'])if(!H[k]||typeof H[k]!='object')H[k]={};for(const k of['special','weapons'])if(!Array.isArray(H[k]))H[k]=[];
+  const left=[...BLANKS];for(const s of H.special){if(!GROUPS[s.group])s.group='other';const i=left.indexOf(s.group);if(i>=0)left.splice(i,1)}
+  for(const g of left)H.special.push({group:g});const o=Object.keys(GROUPS);H.special.sort((a,b)=>o.indexOf(a.group)-o.indexOf(b.group));while(H.weapons.length<4)H.weapons.push({})}
+const el=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const k in a)k in e&&k!=='list'?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...kids);return e};
+let n=0;const outs=[];
+const inp=(o,k,a={})=>{const e=el('input',{id:'f'+n++,value:o[k]??'',autocomplete:'off',...a});e.oninput=()=>{o[k]=e.value;save()};return e};
+const chk=(o,k,a={})=>{const e=el('input',{type:'checkbox',id:'f'+n++,checked:!!o[k],...a});e.onchange=()=>{o[k]=e.checked;save()};return e};
+const out=f=>{const e=el('output');outs.push(()=>e.textContent=f()??'');return e};
+const lab=(s,e)=>el('label',{},s,e),nm={inputMode:'numeric'},part=(f,k)=>out(()=>{const v=num(f());return v==null?'':Math.floor(v/k)});
+const base=id=>{const b=SKILLS[id][0];if(b==='EDU')return num(H.EDU);if(b==='DEX2'){const d=num(H.DEX);return d==null?null:Math.floor(d/2)}return b};
+const val=id=>num(H.skills[id])??base(id);
+function body(){const s=num(H.STR),z=num(H.SIZ);if(s==null||z==null)return null;const x=s+z;return x<65?-2:x<85?-1:x<125?0:x<165?1:x<205?2:3+Math.floor((x-205)/80)}
+const D={hp:()=>{const c=num(H.CON),z=num(H.SIZ);return c==null||z==null?null:Math.floor((c+z)/10)},mp:()=>{const p=num(H.POW);return p==null?null:Math.floor(p/5)},
+ san:()=>num(H.sanity)??num(H.POW),maxsan:()=>99-(val('mythos')||0),build:body,db:()=>{const k=body();return k==null?null:k<1?String(k):k===1?'+1'+die()+'4':'+'+(k-1)+die()+'6'},
+ mov:()=>{const d=num(H.DEX),s=num(H.STR),z=num(H.SIZ),a=num(H.age);if(d==null||s==null||z==null)return null;let m=d<z&&s<z?7:d>z&&s>z?9:8;if(a>=40)m-=Math.min(5,Math.floor(a/10)-3);return m}};
+function spent(){let p=0;for(const id in SKILLS){const v=num(H.skills[id]);if(v!=null)p+=v-(base(id)??v)}for(const s of H.special){const v=num(s.value);if(v!=null)p+=v-GROUPS[s.group][0]}return p}
+function row(name,o,k,b,used,uid){const get=()=>num(o[k])??b(),i=inp(o,k,{...nm,ariaLabel:typeof name==='string'?name:GROUPS[o.group][L()+1]});
+  const r=el('div',{className:'s'},chk(used,uid,{ariaLabel:'✓'}),typeof name==='string'?el('span',{},name):name,i,part(get,2),part(get,5));
+  outs.push(()=>{const v=num(o[k]),q=b()??0;i.placeholder=typeof name==='string'?(b()??''):'';r.classList.toggle('up',v!=null&&v>q);r.classList.toggle('hi',!!num(H.cap)&&v!=null&&v>Math.max(num(H.cap),q))});return r}
+function draw(){fix();n=0;outs.length=0;document.documentElement.lang=L()?'uk':'en';document.title=(H.name?H.name+'. ':'')+t('sheet');
+  $('lang').textContent=L()?'English':'Українська';$('print').textContent=t('print');$('data').textContent=t('data');$('pl').textContent=t('photo');
+  const A=$('app');A.replaceChildren();
+  const face=el('img',{className:'face',alt:''});if(/^data:image\/(png|jpe?g|webp|gif);/.test(H.portrait||''))face.src=H.portrait;
+  A.append(el('div',{className:'top'},el('div',{className:'who'},...['name','occupation','age','residence','birthplace','pronouns'].map(k=>lab(t(k),inp(H,k)))),face));
+  A.append(el('h2',{},t('chars')),el('div',{className:'chars'},...Object.keys(CH).map(k=>el('div',{className:'c'},el('b',{},L()?CH[k]:k),inp(H,k,{...nm,ariaLabel:k}),part(()=>H[k],2),part(()=>H[k],5)))));
+  const san=inp(H,'sanity',nm);outs.push(()=>san.placeholder=num(H.POW)??'');
+  A.append(el('div',{className:'der'},lab(t('hp'),out(D.hp)),lab(t('mp'),out(D.mp)),lab(t('luck'),inp(H,'luck',nm)),lab(t('san'),san),lab(t('mov'),out(D.mov)),lab(t('build'),out(D.build)),lab(t('db'),out(D.db)),
+    ...['hpnow','mpnow','lucknow','sannow'].map(k=>lab(t(k),inp(H.now,k,nm))),lab(t('maxsan'),out(D.maxsan)),lab(t('insane'),part(()=>num(H.now.sannow)??D.san(),5))),
+    el('div',{className:'st'},...['tempins','indef','major','uncon','dying'].map(k=>el('label',{},chk(H.state,k),t(k)))));
+  const bud=el('p',{className:'bud'});outs.push(()=>{const p=num(H.occupationPoints),i=num(H.INT);if(p==null||i==null){bud.textContent=p==null&&!spent()?'':t('spent')+': '+spent();bud.classList.remove('over');return}const m=p+2*i,s=spent();bud.textContent=`${t('spent')}: ${s} ${t('of')} ${m} (${p} ${t('occ')} + ${2*i} ${t('pers')})`+(s>m?', '+t('over'):'');bud.classList.toggle('over',s>m)});
+  const rows=Object.keys(SKILLS).map(id=>{const own=id==='ownlang'&&H.ownLanguage;return[SKILLS[id][L()+1],row(SKILLS[id][L()+1]+(own?': '+H.ownLanguage:''),H.skills,id,()=>base(id),H.used,id)]}).sort((a,b)=>a[0].localeCompare(b[0],L()?'uk':'en')).map(x=>x[1]);
+  A.append(el('h2',{},t('skills')),bud,el('div',{className:'sk'},...rows,...H.special.map(s=>row(el('div',{className:'nm'},inp(s,'name',{placeholder:GROUPS[s.group][L()+1]+(GROUPS[s.group][0]?' ('+GROUPS[s.group][0]+')':''),ariaLabel:GROUPS[s.group][L()+1]})),s,'value',()=>null,s,'used'))));
+  A.append(el('h2',{},t('arms')),el('div',{className:'arms'},el('div',{className:'w'},...T.weapon[L()].map(x=>el('span',{},x))),...H.weapons.map(w=>el('div',{className:'w'},inp(w,'name',{ariaLabel:T.weapon[L()][0]}),inp(w,'value',{...nm,ariaLabel:T.weapon[L()][1]}),part(()=>w.value,2),part(()=>w.value,5),...['damage','attacks','range','ammo','malfunction'].map((k,i)=>inp(w,k,{ariaLabel:T.weapon[L()][i+4]}))))));
+  const area=k=>{const e=el('textarea',{id:'a_'+k,value:H.story[k]??''});e.oninput=()=>{H.story[k]=e.value;save();grow(e)};return e};
+  A.append(el('div',{className:'back'},el('h2',{},t('story')),el('div',{className:'story'},...Object.keys(STORY).map(k=>lab(STORY[k][L()],area(k)))),el('h2',{},t('notes')),(()=>{const e=area('notes');e.ariaLabel=t('notes');return e})()));
+  A.append(el('footer',{},'This character sheet uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design Publications LLC, which are used under Chaosium Inc’s Fan Material Policy. We are expressly prohibited from charging you to use or access this content. This character sheet is not published, endorsed, or specifically approved by Chaosium Inc. For more information about Chaosium Inc’s products, please visit www.chaosium.com.'));
+  outs.forEach(f=>f());document.querySelectorAll('textarea[id^=a_]').forEach(grow)}
+function grow(e){e.style.height='auto';e.style.height=Math.max(62,e.scrollHeight+2)+'px'}
+function save(){outs.forEach(f=>f());try{localStorage.setItem(key,JSON.stringify(H))}catch(e){}}
+$('lang').onclick=()=>{H.lang=L()?'en':'uk';save();draw()};
+$('print').onclick=()=>{let ok=false;const f=()=>ok=true;addEventListener('beforeprint',f,{once:true});try{print()}catch(e){}setTimeout(()=>{removeEventListener('beforeprint',f);if(!ok)$('print').textContent=t('noprint')},800)};
+$('data').onclick=()=>{$('dt').textContent=t('dt');$('dl').textContent=t('load');$('dc').textContent=t('copy');$('dx').textContent=t('close');$('de').textContent='';$('dj').value=JSON.stringify(H,null,1);$('dlg').showModal()};
+$('dx').onclick=()=>$('dlg').close();
+$('dc').onclick=()=>{$('dj').select();navigator.clipboard.writeText($('dj').value).then(()=>$('dc').textContent=t('copied'),()=>{})};
+$('dl').onclick=()=>{try{const x=JSON.parse($('dj').value);if(!x||typeof x!='object'||Array.isArray(x))throw 0;H=x;draw();save();$('dlg').close()}catch(e){$('de').textContent=t('bad')}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f),k=Math.max(450/b.width,528/b.height),c=el('canvas',{width:450,height:528});c.getContext('2d').drawImage(b,(450-b.width*k)/2,(528-b.height*k)*.3,b.width*k,b.height*k);H.portrait=c.toDataURL('image/jpeg',.88);draw();save()}catch(x){}e.target.value=''};
+addEventListener('beforeprint',()=>document.querySelectorAll('textarea[id^=a_]').forEach(grow));
+draw();
+}
+</script></body></html>

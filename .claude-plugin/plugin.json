@@ -1,0 +1,11 @@
+{
+  "name": "keepers-scenario-desk",
+  "displayName": "Keeper's Scenario Desk",
+  "version": "1.0.0",
+  "description": "Build your own investigative horror scenario for Call of Cthulhu 7th edition, step by step: idea, living documents, clue structure, playtests with bots, and investigator sheets. Works in English and Ukrainian. Unofficial fan material.",
+  "author": { "name": "mainglot", "url": "https://github.com/mainglot" },
+  "homepage": "https://github.com/mainglot/keepers-scenario-desk",
+  "repository": "https://github.com/mainglot/keepers-scenario-desk",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["ttrpg", "scenario", "horror", "game-master", "ukrainian"]
+}
