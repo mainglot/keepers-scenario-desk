@@ -1,28 +1,57 @@
-# Keeper's Scenario Desk
+<p align="center"><img src="docs/banner.png" alt="Keeper's Scenario Desk. Write, test and prepare your own investigative horror scenario with Claude. Call of Cthulhu 7th Edition, Claude plugin, English and Ukrainian." width="100%"></p>
 
-Create your own investigative horror scenario for *Call of Cthulhu* 7th edition together with Claude, in English or Ukrainian. You make the decisions. Claude offers options, keeps the documents consistent and tests the scenario before your players do.
+<p align="center"><b>English</b> · <a href="#українською">Українською</a></p>
 
-[Українською нижче](#українською)
+You have an idea for a scenario. This plugin helps you turn it into something you can run: scenes, clues, people, handouts and investigators that agree with each other, tested before your players sit down. You make the decisions. Claude offers options, writes them down and looks for the holes.
 
-## What it does
+| | |
+|---|---|
+| **Game system** | *Call of Cthulhu* 7th Edition, modern era |
+| **Runs in** | Claude, as a plugin. The bot game needs Cowork or Claude Code |
+| **Languages** | English and Ukrainian, with the terms of each edition |
+| **You also need** | Your own copy of the rules. No rulebook text, art or published scenarios are included |
+| **Price** | Free, unofficial fan material |
 
-1. **Foundation.** Asks about your idea, table and limits, and records the ground rules.
-2. **Idea.** Walks through seven questions: what really happened, what the antagonist wants, how it can end.
-3. **Living documents.** Scenes, timeline, investigation, locations, NPCs, handouts and a one-page cheat sheet, all from ready templates.
-4. **Tests.** Logic, player plans, three clues per conclusion, blind reading of handouts, a Keeper who knows nothing, a game played by bots, proofreading. Each test runs only after you agree.
-5. **Investigators.** A sheet page that works out halves, fifths and derived values, switches between English and Ukrainian, and prints.
+## From idea to first session
 
-You need your own copy of the rules. The plugin contains no rulebook text, art or published scenarios.
+| Stage | What you get |
+|---|---|
+| **1. Foundation** | Questions about your idea, table and limits, and the ground rules written down |
+| **2. Idea** | Seven questions answered: what really happened, what the antagonist wants, how it can end |
+| **3. Living documents** | Scenes, timeline, investigation, locations, NPCs, handouts and a one-page cheat sheet |
+| **4. Tests** | Seven checks of the scenario, each run only after you agree |
+| **5. Investigators** | Filled-in sheets, ready to send or print |
+| **6. Finish** | A list for the first session: what to send, what to ask, what to keep secret |
+
+## Find the holes before your players do
+
+- **Logic.** Do the documents contradict each other?
+- **Player plans.** What if they call the police, go home or burn it all down?
+- **Three clues.** Does every important conclusion have three independent ways in?
+- **Blind reading.** What does someone understand from the handouts alone?
+- **Keeper from scratch.** Can a Keeper who has never seen it find the answers at the table?
+- **Bot game.** Separate Claude agents play the investigators, each knowing only their own card.
+- **Proofreading.** The last pass before you print.
+
+## Investigator sheet
+
+The sheet works out halves, fifths, hit points, movement, build and damage bonus, and counts the skill points spent. It switches language with one button, takes a portrait and prints on A4.
+
+| English | Українською |
+|---|---|
+| ![Investigator sheet in English, filled in for journalist Nora Finch](docs/sheet-en.png) | ![Аркуш дослідниці українською, заповнений для журналістки Нори Фінч](docs/sheet-uk.png) |
 
 ## Install
 
-Add it from the Claude directory if it is listed there. Or select **Code > Download ZIP** on GitHub, then in Claude open **Customize > Plugins > Add > Upload plugin** and choose the ZIP.
+1. On this page select **Code > Download ZIP**.
+2. In Claude open **Customize > Plugins > Add > Upload plugin** and choose the ZIP.
+3. Start a new conversation and try one of these:
 
-## Try it
+> Help me start a new scenario: a lighthouse keeper's logbook describes tomorrow.
 
-- "Help me start a new scenario: a lighthouse keeper's logbook describes tomorrow."
-- "Check my scenario: does every conclusion have three independent clues?"
-- "Make an investigator sheet for a 34-year-old journalist, in Ukrainian."
+> Check my scenario: does every conclusion have three independent clues?
+
+> Make an investigator sheet for a 34-year-old journalist, in Ukrainian.
 
 ## What it runs
 
@@ -46,19 +75,39 @@ This plugin uses trademarks and/or copyrights owned by Chaosium Inc/Moon Design 
 
 ## Українською
 
-Створюй власні сценарії до «Поклику Ктулху» (7-ма редакція) разом із Claude. Рішення ухвалюєш ти, а Claude пропонує варіанти, стежить, щоб документи не суперечили одне одному, і перевіряє сценарій до того, як його побачать гравці.
+Маєш задум сценарію? Плагін допоможе довести його до гри: сцени, підказки, люди, роздатки й герої, які не суперечать одне одному й перевірені ще до зустрічі з гравцями. Рішення ухвалюєш ти. Claude пропонує варіанти, записує їх і шукає слабкі місця.
 
-1. **Основа.** Запитує про задум, гравців і межі, записує правила роботи.
-2. **Задум.** Сім питань: що сталося насправді, чого хоче лиходій, чим усе може скінчитися.
-3. **Живі документи.** Сцени, хронологія, розслідування, локації, НІП, роздатки й шпаргалка за готовими шаблонами.
-4. **Перевірки.** Логіка, плани гравців, три підказки на висновок, сліпе читання роздатків, Вартовий із нуля, гра на ботах, вичитка. Кожна лише після твоєї згоди.
-5. **Герої.** Сторінка-аркуш з автообчисленням і друком, англійською та українською.
+| | |
+|---|---|
+| **Система правил** | «Поклик Ктулху», 7-ма редакція, сучасність |
+| **Де працює** | У Claude, як плагін. Для гри на ботах потрібен Cowork або Claude Code |
+| **Мови** | Українська й англійська, з термінами кожного видання |
+| **Що ще потрібно** | Власна книга правил. Її тексту, малюнків і виданих сценаріїв тут немає |
+| **Ціна** | Безкоштовно, неофіційний фанатський матеріал |
 
-**Встановлення.** З каталогу Claude, якщо плагін там уже є. Або завантаж ZIP на GitHub (**Code > Download ZIP**) і додай його в Claude: **Customize > Plugins > Add > Upload plugin**.
+### Від задуму до першої гри
 
-**Спробуй:**
-- «Допоможи почати новий сценарій: у журналі доглядача маяка описано завтрашній день».
-- «Перевір, чи до кожного висновку ведуть три незалежні підказки».
-- «Зроби аркуш журналістки, 34 роки, українською».
+| Етап | Що отримуєш |
+|---|---|
+| **1. Основа** | Запитання про задум, гравців і межі та записані правила роботи |
+| **2. Задум** | Відповіді на сім питань: що сталося насправді, чого хоче лиходій, чим усе може скінчитися |
+| **3. Живі документи** | Сцени, хронологія, розслідування, локації, НІП, роздатки й шпаргалка на сторінку |
+| **4. Перевірки** | Логіка, плани гравців, три підказки на висновок, сліпе читання роздатків, Вартовий із нуля, гра на ботах, вичитка. Кожна лише після твоєї згоди |
+| **5. Герої** | Заповнені аркуші з автообчисленням, які можна надіслати або роздрукувати |
+| **6. Завершення** | Список до першої гри: що надіслати, про що спитати, що тримати в таємниці |
 
-Потрібна власна книга правил: її тексту, малюнків і виданих сценаріїв у плагіні немає. Гра на ботах запускає окремих агентів Claude, тому помітно витрачає ліміти твого плану. Це безкоштовний фанатський матеріал, Chaosium його не видавала й не схвалювала.
+### Встановлення
+
+1. На цій сторінці натисни **Code > Download ZIP**.
+2. У Claude відкрий **Customize > Plugins > Add > Upload plugin** і вибери ZIP.
+3. Почни нову розмову й спробуй один із запитів:
+
+> Допоможи почати новий сценарій: у журналі доглядача маяка описано завтрашній день.
+
+> Перевір, чи до кожного висновку ведуть три незалежні підказки.
+
+> Зроби аркуш журналістки, 34 роки, українською.
+
+Гра на ботах запускає окремих агентів Claude, тому помітно витрачає ліміти твого плану. Щось не працює? [Напиши тут](https://github.com/mainglot/keepers-scenario-desk/issues).
+
+Тексти поширюються за ліцензією [CC BY-NC 4.0](LICENSE), код за [MIT](LICENSE-CODE). Сценарії, які ти напишеш, належать тобі. Chaosium цей плагін не видавала й не схвалювала.
